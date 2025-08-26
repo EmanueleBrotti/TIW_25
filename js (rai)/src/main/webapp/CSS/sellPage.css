@@ -1,0 +1,37 @@
+@charset "UTF-8";
+
+#auctionBox h1 {
+	width: 98%;
+}
+
+#auctionBox p {
+	width: 98%;
+}
+
+#auctionBox {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+}
+
+#auctionBox div {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+}
+
+#auctionForm .articlesContainer {
+	flex-direction: row;
+}
+
+#auctionForm {
+	width: 98%; padding-bottom: 1em;
+}
+
+#auctionForm div {
+	width: 100%; padding-bottom: 1em;
+}
+
+#auctionFormBox {
+	width: 30% !important; display: flex; flex-direction: column; gap: 0.5em; align-self: center; align-items: initial !important;
+}

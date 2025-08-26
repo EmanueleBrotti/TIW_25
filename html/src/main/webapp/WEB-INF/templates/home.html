@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Home</title>
+<link rel="stylesheet" th:href="@{/CSS/style.css}" />
+<link rel="stylesheet" th:href="@{/CSS/home.css}" />
+<link rel="icon" type="image/x-icon" href="IMG/favicon.ico">
+
+<link rel="preload" as="image" th:href="@{/IMG/buy.jpg}">
+<link rel="preload" as="image" th:href="@{/IMG/sell.jpg}">
+</head>
+<body>
+
+	<div id="homeBox">
+
+		<a th:href="@{/BuyPage}">
+			<div class="homeContainer">
+				<h1 class="homeLabel">BUY</h1>
+
+				<img th:src="@{/IMG/buy.jpg}" class="homeImg">
+			</div>
+		</a> <a th:href="@{/SellPage}">
+			<div class="homeContainer">
+				<h1 class="homeLabel">SELL</h1>
+				<img th:src="@{/IMG/sell.jpg}" class="homeImg">
+			</div>
+		</a>
+	</div>
+
+</body>
+</html>

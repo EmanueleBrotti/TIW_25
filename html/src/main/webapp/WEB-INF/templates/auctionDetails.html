@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Auction Details</title>
+<link rel="stylesheet" th:href="@{/CSS/style.css}" />
+<link rel="stylesheet" th:href="@{/CSS/auctionDetails.css}" />
+<link rel="icon" type="image/x-icon" href="IMG/favicon.ico">
+</head>
+<body>
+
+	<header>
+		<b th:text="'Hello ' + ${session.user.getUsername()}">Hello user</b> <a
+			th:href="@{/Logout}">(logout)</a>
+	</header>
+	<hr class="headerHr">
+
+	<div style="width: 100%;">
+		<a th:href="@{/Home}"> <img th:src="@{/IMG/logo.png}" alt="Logo"
+			class="logo">
+		</a>
+	</div>
+
+	<hr class="headerHr">
+
+	<h1 style="margin-bottom: 0;">Auction Details:</h1>
+
+	<ul>
+
+		<li
+			th:text="'Auction\'s owner: ' + ${auctionOwner.getUsername()} + '.'">
+			Auction's owner: User.</li>
+
+
+		<li><span th:if="${auction.getTimeLeft().isPositive()}">
+
+				Time left: <span
+				th:text="' ' + ${auction.getTimeLeft().toDays()} + ' Days '">
+					3 Days </span> <span
+				th:text="${auction.getTimeLeft().toHoursPart()} + ' Hours '">
+					2 Hours </span> <span
+				th:text="${auction.getTimeLeft().toMinutesPart()} + ' Minutes.'">
+					1 Minutes. </span>
+		</span> <span th:unless="${auction.getTimeLeft().isPositive()}"> <span
+				th:if="${auction.isActive()}"> Time left: Expired. </span> <span
+				th:unless="${auction.isActive()}"> Closed. <span
+					th:if="${isAuctionOwner && !auction.getOffers().isEmpty()}">
+						<span> Buyer: </span> <span
+						th:with="bid=${auction.getOffers().getFirst()}, bidder=${bid.getBuyer()}"
+						th:text="${bidder.getUsername()} + ' (' + ${bidder.getName()} + ' ' + ${bidder.getSurname()} + ', ' + ${bidder.getAddress()} + ') for ' + ${bid.getPrice()} + '$.' ">
+							User (Name, Surname, address) for 00$. </span>
+				</span>
+			</span>
+
+		</span></li>
+
+	</ul>
+
+	<div
+		th:if="${isAuctionOwner && auction.isActive() && !auction.getTimeLeft().isPositive()}"
+		id="closeAuctionBox">
+		<form th:action="@{/CloseAuction}" method="post">
+			<input type="hidden" name="auctionId" th:value="${auction.getId()}" />
+			<button type="submit">Close Auction</button>
+		</form>
+	</div>
+
+	<h1 style="margin-bottom: 0.25em;">Articles:</h1>
+
+	<div class="articlesContainer">
+
+		<div th:each="article : ${auction.getArticles()}" class="articleBox"
+			style="background-color: #f7f7f7;">
+
+			<span> <b th:text="${article.getName()}"> Article name </b> <b
+				th:text="'(' + ${article.getId()} + ')'"> (00) </b>
+			</span> <img th:src="@{/Image(path=${article.getImgUrl()})}"
+				alt="ArticleImg" class="articleImg" /> <span
+				th:text="${article.getDescription()}"> Article description </span>
+		</div>
+	</div>
+
+	<h1 style="margin-bottom: 0;">Offers:</h1>
+
+	<span style="width: 98%" th:if="${auction.getOffers().isEmpty()}"
+		th:text="'No offers found. Starting price is ' + ${auction.getStartingPrice()} + '$.'">
+		No offers found. Starting price is 0$. </span>
+
+	<div th:unless="${auction.getOffers().isEmpty()}" style="width: 100%;">
+
+		<ul>
+			<li th:each="offer : ${auction.getOffers()}"><span
+				th:text="${offer.getBuyer().getUsername()} + ': ' + ${offer.getPrice()} + '$ (' + ${#temporals.format(offer.getDate(), 'dd/MM/yyyy HH:mm')} + ')'">
+					User: 00$ (00/00/00 00:00)</span></li>
+		</ul>
+
+	</div>
+
+	<div th:if="${!isAuctionOwner && auction.isActive()}"
+		id="offerBox">
+		<hr>
+
+		<div>
+
+			<form th:action="@{/CreateOffer}" method="post">
+				<input type="hidden" name="auctionId" th:value="${auction.getId()}" />
+
+				<label for="price"> <b> Add an offer </b> <b
+					th:unless="${auction.getOffers().isEmpty}"
+					th:text="' (Minimum Increment: ' + ${auction.getMinimumIncrement()} + '$)'">
+						(Minimum Increment: 1$) </b>
+
+				</label> <input type="number" min="1" step="1" id="price" name="price" required />
+
+				<button type="submit">Bid</button>
+			</form>
+		</div>
+	</div>
+
+</body>
+</html>

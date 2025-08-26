@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Sell</title>
+<link rel="stylesheet" th:href="@{/CSS/style.css}" />
+<link rel="stylesheet" th:href="@{/CSS/sellPage.css}" />
+<link rel="icon" type="image/x-icon" href="IMG/favicon.ico">
+</head>
+<body>
+	<header>
+		<b th:text="'Hello ' + ${session.user.getUsername()}">Hello user</b> <a
+			th:href="@{/Logout}">(logout)</a>
+	</header>
+	<hr class="headerHr">
+
+	<div style="width: 100%;">
+		<a th:href="@{/Home}"> <img th:src="@{/IMG/logo.png}" alt="Logo"
+			class="logo">
+		</a>
+	</div>
+
+	<hr class="headerHr">
+
+	<h1>Active Auctions:</h1>
+
+	<p th:if="${activeAuctions.isEmpty()}">No Auctions found.</p>
+
+	<a th:each="a : ${activeAuctions}"
+		th:href="@{'/AuctionDetails?auctionId=' + ${a.getId()}}"
+		class="auctionLink">
+		<div class="auction">
+			<span th:if="${a.getTimeLeft().isPositive()}" class="date"> <span
+				th:text="'(' + ${a.getTimeLeft().toDays()} + ' Days '"> (3
+					days </span> <span th:text="${a.getTimeLeft().toHoursPart()} + ' Hours '">
+					2 hours </span> <span
+				th:text="${a.getTimeLeft().toMinutesPart()} + ' Minutes left)'">
+					1 minutes left) </span>
+			</span> <span th:unless="${a.getTimeLeft().isPositive()}" class="date">
+				(Expired) </span> <span th:if="${!a.getOffers().isEmpty()}"
+				th:text="'Biggest offer: ' + ${a.getOffers().getFirst().getPrice()} + '$'">
+				Biggest offer: 1$ </span> <span th:if="${a.getOffers().isEmpty()}"
+				th:text="'Starting price: ' + ${a.getStartingPrice()} + '$'">
+				Starting price: 1$ </span>
+
+
+
+			<div class="articlesContainer">
+
+				<div th:each="article : ${a.getArticles()}" class="articleBox">
+
+					<span> <b th:text="${article.getName()}"> Article name </b>
+
+						<b th:text="'(' + ${article.getId()} + ')'"> (00) </b>
+					</span> <img th:src="@{/Image(path=${article.getImgUrl()})}"
+						alt="ArticleImg" class="articleImg" /> <span
+						th:text="${article.getDescription()}"> Article description
+					</span>
+
+
+				</div>
+
+			</div>
+		</div>
+	</a>
+
+
+
+
+	<h1>Closed Auctions:</h1>
+
+	<p th:if="${closedAuctions.isEmpty()}">No Auctions found.</p>
+
+	<a th:each="c : ${closedAuctions}"
+		th:href="@{'/AuctionDetails?auctionId=' + ${c.getId()}}"
+		class="auctionLink">
+		<div class="auction">
+
+			<span th:if="${!c.getOffers().isEmpty()}"
+				th:text="'Biggest offer: ' + ${c.getOffers().getFirst().getPrice()} + '$'">
+				Biggest offer: 1$ </span> <span th:if="${c.getOffers().isEmpty()}"
+				th:text="'Starting price: ' + ${c.getStartingPrice()} + '$'">
+				Starting price: 1$ </span>
+
+			<div class="articlesContainer">
+
+				<div th:each="article : ${c.getArticles()}" class="articleBox">
+
+					<span> <b th:text="${article.getName()}"> Article name </b>
+
+						<b th:text="'(' + ${article.getId()} + ')'"> (00) </b>
+					</span> <img th:src="@{/Image(path=${article.getImgUrl()})}"
+						alt="ArticleImg" class="articleImg" /> <span
+						th:text="${article.getDescription()}"> Article description
+					</span>
+
+
+				</div>
+
+			</div>
+		</div>
+	</a>
+	<hr>
+
+	<h3>Add article:</h3>
+
+	<form th:action="@{/CreateArticle}" method="post"
+		enctype="multipart/form-data">
+		<input type="text" id="name" name="name" required
+			placeholder="Article Name" maxlength="45" />
+
+		<textarea id="description" name="description" required maxlength="200"
+			style="resize: vertical;" placeholder="Article Description"></textarea>
+
+		<input type="number" id="price" min="1" step="1" name="price" required
+			placeholder="Price" /> <span> <label for="image">Image:</label>
+			<input type="file" id="image" name="image" accept="image/*" required />
+		</span>
+
+		<button type="submit">Upload</button>
+	</form>
+	<hr>
+
+	<h3>Add auction:</h3>
+
+	<span th:if="${avaibleArticles.isEmpty()}" style="margin-bottom: 1em;">Upload an article first.</span>
+
+
+	<div th:unless="${avaibleArticles.isEmpty()}"
+		style="padding-bottom: 2em; width: 98%">
+		<form th:action="@{/CreateAuction}" method="post">
+			<div class="articlesContainer">
+				<div th:each="ar : ${avaibleArticles}" class="articleBox">
+					<label> <input type="checkbox" name="selectedArticles"
+						th:value="${ar.getId()}"> <span> <span
+							th:text="${ar.getName()}"> Article name </span> <span
+							th:text="'(' + ${ar.getId()} + ')'"> (00) </span> <span
+							th:text="${ar.getPrice()} + '$'"> 00$ </span>
+					</span>
+
+					</label> <img th:src="@{/Image(path=${ar.getImgUrl()})}" alt="ArticleImg"
+						class="articleImg" /> <span th:text="${ar.getDescription()}">
+						Article description </span>
+				</div>
+			</div>
+
+
+			<div id="auctionFormBox">
+
+
+				<input type="number" id="minimumIncrement" min="1" step="1"
+					name="minimumIncrement" required placeholder="Minimum Increment:" />
+				<label for="expiration">Expiration date:</label> <input
+					type="datetime-local" id="expiration" name="expiration" required>
+
+				<button type="submit">Upload</button>
+			</div>
+		</form>
+	</div>
+
+
+
+
+
+</body>
+</html>

@@ -1,0 +1,29 @@
+@charset "UTF-8";
+
+h1 {
+	width: 98%;
+}
+
+ul {
+	width: 98%;
+}
+
+#closeAuctionBox {
+	margin-bottom: 2em; width: 98%;
+}
+
+#closeAuctionBox button {
+	width: 15vw;
+}
+
+#offerBox {
+	width: 100%; margin-bottom: 1em; display: flex; flex-direction: column;
+}
+
+#offerBox div {
+	width: 100%; margin-left: 1%;
+}
+
+#offerBox form {
+	flex-direction: row; align-items: center;
+}

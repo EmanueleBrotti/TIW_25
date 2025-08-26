@@ -1,0 +1,13 @@
+@charset "UTF-8";
+
+h1 {
+	width: 98%;
+}
+
+p {
+	width: 98%;
+}
+
+#auctionFormBox {
+	width: 30%; display: flex; flex-direction: column; gap: 0.5em; align-self: center;
+}

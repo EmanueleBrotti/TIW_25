@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Buy</title>
+<link rel="stylesheet" th:href="@{/CSS/style.css}" />
+<link rel="stylesheet" th:href="@{/CSS/buyPage.css}" />
+<link rel="icon" type="image/x-icon" href="IMG/favicon.ico">
+</head>
+<body>
+	<header>
+		<b th:text="'Hello ' + ${session.user.getUsername()}">Hello user</b> <a
+			th:href="@{/Logout}">(logout)</a>
+	</header>
+	<hr class="headerHr">
+
+	<div id="searchBox">
+		<a th:href="@{/Home}"> <img th:src="@{/IMG/logo.png}" alt="Logo"
+			class="logo">
+		</a>
+
+		<form action="BuyPage" method="post" id="searchBar">
+			<input type="text" id="keyword" name="keyword" placeholder="Search Auctions..." required>
+			<button type="submit">Search</button>
+		</form>
+	</div>
+
+	<hr class="headerHr">
+
+	<a th:each="a : ${auctions}"
+		th:href="@{'/AuctionDetails?auctionId=' + ${a.getId()}}" class="auctionLink">
+		<div class="auction">
+			<span th:if="${a.getTimeLeft().isPositive()}" class="date"> <span
+				th:text="'(' + ${a.getTimeLeft().toDays()} + ' Days '"> (3
+					days </span> <span th:text="${a.getTimeLeft().toHoursPart()} + ' Hours '">
+					2 hours </span> <span
+				th:text="${a.getTimeLeft().toMinutesPart()} + ' Minutes left)'">
+					1 minutes left) </span>
+			</span> <span th:unless="${a.getTimeLeft().isPositive()}" class="date">
+				(Expired) </span> <br> <span th:if="${!a.getOffers().isEmpty()}"
+				th:text="'Biggest offer: ' + ${a.getOffers().getFirst().getPrice()} + '$ (Minimum increment: ' + ${a.getMinimumIncrement()} + '$)'">
+				Biggest offer: 1$ (Minimum increment: 1$) </span> <span
+				th:if="${a.getOffers().isEmpty()}"
+				th:text="'Starting price: ' + ${a.getStartingPrice()}">
+				Starting price: 1$ </span>
+
+			<div class="articlesContainer">
+
+				<div th:each="article : ${a.getArticles()}" class="articleBox">
+
+					<span> <b th:text="${article.getName()}"> Article name </b>
+
+						<b th:text="'(' + ${article.getId()} + ')'"> (00) </b>
+					</span> <img th:src="@{/Image(path=${article.getImgUrl()})}"
+						alt="ArticleImg" class="articleImg" /> <span
+						th:text="${article.getDescription()}"> Article description
+					</span>
+
+				</div>
+
+			</div>
+
+		</div>
+	</a>
+
+	<hr th:unless="${auctions.isEmpty()}">
+
+	<h1 th:unless="${purchases.isEmpty()}" >
+		Purchase History:</h1>
+
+
+	<a th:each="p : ${purchases}" th:href="@{'/AuctionDetails?auctionId=' + ${p.getAuction().getId()}}" class="auctionLink">
+	
+	<div class="auction"
+		style="margin-top: 0.5em">
+
+		<span> <span
+			th:text="'(' + ${#temporals.format(p.getOffer().getDate(), 'dd/MM/yyyy HH:mm')} + ')'"
+			class="date"> (00/00/00 00:00) </span> <b> Price: </b> <span
+			th:text="' ' + ${p.getOffer().getPrice()} + '$'"> 0$ </span>
+
+		</span>
+
+		<div class="articlesContainer">
+
+			<div th:each="article : ${p.getAuction().getArticles()}"
+				class="articleBox">
+
+				<span> <b th:text="${article.getName()}"> Article name </b> <b
+					th:text="'(' + ${article.getId()} + ')'"> (00) </b>
+				</span> <img th:src="@{/Image(path=${article.getImgUrl()})}"
+					alt="ArticleImg" class="articleImg" /> <span
+					th:text="${article.getDescription()}"> Article description </span>
+
+
+			</div>
+		</div>
+	</div>
+	
+	</a>
+
+</body>
+</html>

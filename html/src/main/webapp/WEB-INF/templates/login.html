@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Login</title>
+<link rel="stylesheet" type="text/css" href="CSS/style.css"
+	th:href="@{/CSS/style.css}" />
+	<link rel="stylesheet" type="text/css" href="CSS/login.css"
+	th:href="@{/CSS/login.css}" />
+<link rel="icon" type="image/x-icon" href="IMG/favicon.ico">
+</head>
+<body>
+
+	<header> </header>
+	<div>
+		<a th:href="@{/Home}"> <img th:src="@{/IMG/logo.png}" alt="Logo"
+			class="logo">
+		</a>
+	</div>
+
+	<div id="loginBox">
+
+		<h1 >Welcome back!</h1>
+		<br>
+
+		<form action="Login" method="post">
+			<input type="text" id="username" name="username"
+				placeholder="Username" required> <input type="password"
+				id="password" name="password" placeholder="Password" required>
+
+			<button type="submit">
+				<b>Continue</b>
+			</button>
+		</form>
+
+		<p th:if="${errorCode == 400}" class="error">
+			Wrong Username or Password.
+		</p>
+
+	</div>
+
+</body>
+</html>

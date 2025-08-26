@@ -1,0 +1,21 @@
+@charset "UTF-8";
+
+#loginBox {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	height: 60%;
+	width: 30%;
+}
+
+h1 {
+	text-align: center;
+}
+
+header {
+	background-color: white;
+}
+
+div {
+	width: 100%;
+}
